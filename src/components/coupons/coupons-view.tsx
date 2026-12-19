@@ -15,6 +15,7 @@ import {
 } from "@/lib/coupon-utils";
 import { cn, formatINR } from "@/lib/utils";
 import { CheckoutStepper } from "@/components/layout/checkout-stepper";
+import { PageLoader } from "@/components/ui/page-loader";
 import type { Coupon } from "@/types";
 
 export function CouponsView() {
@@ -65,13 +66,7 @@ export function CouponsView() {
   };
 
   if (!hydrated) {
-    return (
-      <div className="mx-auto w-full max-w-[1040px] px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex min-h-[240px] items-center justify-center rounded-md border border-line bg-surface">
-          <p className="text-sm font-medium text-muted">Loading coupons…</p>
-        </div>
-      </div>
-    );
+    return <PageLoader label="Loading offers…" />;
   }
 
   return (

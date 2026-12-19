@@ -229,7 +229,7 @@ export const useBagStore = create<BagState>()(
       },
     }),
     {
-      name: "soleform-bag-v1",
+      name: "soleform-bag-v2",
       storage: createJSONStorage(() => localStorage),
       // Persist only source state: bag items and coupon code (never derived totals)
       partialize: (state) => ({

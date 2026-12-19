@@ -9,6 +9,7 @@
   --border-default: #dcddd6;
   --accent: #ff5c35;
   --accent-hover: #e54a24;
+  --hero-gold: #c98a1f;
   --success: #15803d;
   --success-bg: #f0fdf4;
   --error: #b91c1c;
@@ -26,6 +27,7 @@
   --color-line: var(--border-default);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-hero-gold: var(--hero-gold);
   --color-success: var(--success);
   --color-success-bg: var(--success-bg);
   --color-error: var(--error);
@@ -65,11 +67,43 @@ body {
 @keyframes sf-fade-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes sf-hero-shoe {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes sf-hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes sf-numeral-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -108,7 +142,7 @@ body {
 @keyframes sf-sheet-up {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
@@ -116,8 +150,42 @@ body {
   }
 }
 
+@keyframes sf-loader-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(20%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes sf-loader-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.28);
+    opacity: 0.65;
+  }
+}
+
 .animate-sf-fade-up {
-  animation: sf-fade-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: sf-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-sf-hero-shoe {
+  animation:
+    sf-hero-shoe 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both,
+    sf-hero-float 4.8s ease-in-out 0.85s infinite;
+}
+
+.animate-sf-numeral-in {
+  animation: sf-numeral-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
 }
 
 .animate-sf-scale-in {
@@ -135,7 +203,15 @@ body {
 }
 
 .animate-sf-sheet-up {
-  animation: sf-sheet-up 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: sf-sheet-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-sf-loader-bar {
+  animation: sf-loader-bar 1.25s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.animate-sf-loader-pulse {
+  animation: sf-loader-pulse 1.1s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -143,10 +219,14 @@ body {
     scroll-behavior: auto;
   }
   .animate-sf-fade-up,
+  .animate-sf-hero-shoe,
+  .animate-sf-numeral-in,
   .animate-sf-scale-in,
   .animate-sf-check,
   .animate-sf-pop,
-  .animate-sf-sheet-up {
+  .animate-sf-sheet-up,
+  .animate-sf-loader-bar,
+  .animate-sf-loader-pulse {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

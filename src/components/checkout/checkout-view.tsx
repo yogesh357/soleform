@@ -27,6 +27,7 @@ import { ProductImage } from "@/components/ui/product-image";
 import { PriceBreakdownList } from "@/components/bag/price-breakdown-list";
 import { AddressSection } from "@/components/checkout/address-section";
 import { PaymentSection } from "@/components/checkout/payment-section";
+import { PageLoader } from "@/components/ui/page-loader";
 
 const INITIAL_CARD_FIELDS: CardFieldsInput = {
   cardholderName: "",
@@ -173,13 +174,7 @@ export function CheckoutView() {
   };
 
   if (!hydrated) {
-    return (
-      <div className="mx-auto w-full max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex min-h-[280px] items-center justify-center rounded-md border border-line bg-surface">
-          <p className="text-sm font-medium text-muted">Loading checkout…</p>
-        </div>
-      </div>
-    );
+    return <PageLoader label="Preparing checkout…" />;
   }
 
   if (items.length === 0) {

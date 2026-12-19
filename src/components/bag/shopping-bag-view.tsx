@@ -22,6 +22,7 @@ import type { ShoeSize } from "@/types";
 import { CheckoutStepper } from "@/components/layout/checkout-stepper";
 import { ProductImage } from "@/components/ui/product-image";
 import { PriceBreakdownList } from "@/components/bag/price-breakdown-list";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export function ShoppingBagView() {
   const hydrated = useHydrated();
@@ -43,13 +44,7 @@ export function ShoppingBagView() {
   }, [hydrated, revalidateCoupon]);
 
   if (!hydrated) {
-    return (
-      <div className="mx-auto w-full max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex min-h-[280px] items-center justify-center rounded-md border border-line bg-surface">
-          <p className="text-sm font-medium text-muted">Loading shopping bag…</p>
-        </div>
-      </div>
-    );
+    return <PageLoader label="Loading shopping bag…" />;
   }
 
   const appliedCoupon = getAppliedCoupon(appliedCouponCode);

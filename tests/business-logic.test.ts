@@ -27,7 +27,7 @@ test("empty bag has zero totals and zero delivery fee", () => {
 
 test("delivery fee is ₹49 below ₹999 (₹899)", () => {
   const pricing = calculatePricing(
-    [{ key: "sf-01__UK 8", productId: "sf-01", size: "UK 8", quantity: 1 }],
+    [{ key: "sf-01__IND 8", productId: "sf-01", size: "IND 8", quantity: 1 }],
     null
   );
   assert.equal(pricing.sellingSubtotal, 899);
@@ -39,7 +39,7 @@ test("delivery fee is ₹49 below ₹999 (₹899)", () => {
 
 test("delivery fee is ₹49 at EXACTLY ₹999 (strictly above rule)", () => {
   const pricing = calculatePricing(
-    [{ key: "sf-02__UK 8", productId: "sf-02", size: "UK 8", quantity: 1 }],
+    [{ key: "sf-02__IND 8", productId: "sf-02", size: "IND 8", quantity: 1 }],
     null
   );
   assert.equal(pricing.sellingSubtotal, 999);
@@ -51,7 +51,7 @@ test("delivery fee is ₹49 at EXACTLY ₹999 (strictly above rule)", () => {
 
 test("delivery fee is FREE above ₹999 (₹1,699)", () => {
   const pricing = calculatePricing(
-    [{ key: "sf-10__UK 9", productId: "sf-10", size: "UK 9", quantity: 1 }],
+    [{ key: "sf-10__IND 9", productId: "sf-10", size: "IND 9", quantity: 1 }],
     null
   );
   assert.equal(pricing.sellingSubtotal, 1699);
@@ -64,7 +64,7 @@ test("delivery fee is FREE above ₹999 (₹1,699)", () => {
 test("percentage coupon FIRST10 rounds cleanly and caps at ₹200", () => {
   // ₹899 -> 10% = ₹89.90 -> rounded to ₹90
   const small = calculatePricing(
-    [{ key: "sf-01__UK 8", productId: "sf-01", size: "UK 8", quantity: 1 }],
+    [{ key: "sf-01__IND 8", productId: "sf-01", size: "IND 8", quantity: 1 }],
     COUPON_BY_CODE["FIRST10"]
   );
   assert.equal(small.couponDiscount, 90);
@@ -72,7 +72,7 @@ test("percentage coupon FIRST10 rounds cleanly and caps at ₹200", () => {
 
   // ₹2,999 -> 10% = ₹299.90 -> capped at ₹200
   const capped = calculatePricing(
-    [{ key: "sf-03__UK 8", productId: "sf-03", size: "UK 8", quantity: 1 }],
+    [{ key: "sf-03__IND 8", productId: "sf-03", size: "IND 8", quantity: 1 }],
     COUPON_BY_CODE["FIRST10"]
   );
   assert.equal(capped.couponDiscount, 200);
@@ -81,7 +81,7 @@ test("percentage coupon FIRST10 rounds cleanly and caps at ₹200", () => {
 
 test("flat coupon FLAT200 applies at exact minOrder ₹999 and keeps delivery at ₹49", () => {
   const pricing = calculatePricing(
-    [{ key: "sf-02__UK 8", productId: "sf-02", size: "UK 8", quantity: 1 }],
+    [{ key: "sf-02__IND 8", productId: "sf-02", size: "IND 8", quantity: 1 }],
     COUPON_BY_CODE["FLAT200"]
   );
   assert.equal(pricing.sellingSubtotal, 999);
@@ -92,7 +92,7 @@ test("flat coupon FLAT200 applies at exact minOrder ₹999 and keeps delivery at
 
 test("PREMIUM20 caps at ₹1,000 on orders above ₹5,000", () => {
   const pricing = calculatePricing(
-    [{ key: "sf-12__UK 9", productId: "sf-12", size: "UK 9", quantity: 1 }],
+    [{ key: "sf-12__IND 9", productId: "sf-12", size: "IND 9", quantity: 1 }],
     COUPON_BY_CODE["PREMIUM20"]
   );
   // 20% of ₹5,499 = ₹1,099.80 -> capped at ₹1,000

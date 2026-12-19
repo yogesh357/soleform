@@ -1,15 +1,17 @@
 export type ProductCategory = "Lifestyle" | "Running" | "Training" | "Streetwear";
 
-export type ShoeSize = "UK 6" | "UK 7" | "UK 8" | "UK 9" | "UK 10" | "UK 11";
+export type ShoeSize = "IND 6" | "IND 7" | "IND 8" | "IND 9" | "IND 10" | "IND 11";
 
 export type SortOption = "featured" | "price-asc" | "price-desc" | "discount-desc";
 
 export interface Product {
   id: string;
+  sku: string;
   name: string;
   brand: string;
   category: ProductCategory;
   description: string;
+  longDescription: string;
   image: string;
   imageBlendMultiply?: boolean;
   mrp: number; // Whole rupees
@@ -17,6 +19,15 @@ export interface Product {
   sizes: ShoeSize[];
   colorway: string;
   stockPerSize: number;
+  weight: string;
+  fitNote: string;
+  materials: {
+    upper: string;
+    sole: string;
+    lining: string;
+  };
+  highlights: string[];
+  care: string;
 }
 
 export interface BagItem {

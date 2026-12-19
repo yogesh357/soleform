@@ -139,7 +139,7 @@ export function VariantModal({
 
         <div className="mb-1 flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-[0.06em] text-ink">
-            Select Size (UK)
+            Select Size (IND)
           </span>
           <span className="text-xs text-muted">{product.colorway}</span>
         </div>
@@ -162,7 +162,7 @@ export function VariantModal({
                   setError(null);
                 }}
                 className={cn(
-                  "min-h-[44px] rounded-sm border text-sm font-medium transition-colors",
+                  "min-h-[44px] cursor-pointer rounded-sm border text-sm font-medium transition-colors",
                   isSelected
                     ? "border-ink bg-ink text-surface"
                     : "border-line bg-surface text-ink hover:border-ink"

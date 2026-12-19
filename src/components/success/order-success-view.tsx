@@ -10,6 +10,7 @@ import { formatINR, formatOrderDateTime } from "@/lib/utils";
 import { CheckoutStepper } from "@/components/layout/checkout-stepper";
 import { ProductImage } from "@/components/ui/product-image";
 import { PriceBreakdownList } from "@/components/bag/price-breakdown-list";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export function OrderSuccessView() {
   const router = useRouter();
@@ -23,13 +24,7 @@ export function OrderSuccessView() {
   };
 
   if (!hydrated) {
-    return (
-      <div className="mx-auto w-full max-w-[820px] px-4 py-8 sm:px-6">
-        <div className="flex min-h-[260px] items-center justify-center rounded-md border border-line bg-surface">
-          <p className="text-sm font-medium text-muted">Loading order details…</p>
-        </div>
-      </div>
-    );
+    return <PageLoader label="Loading order confirmation…" />;
   }
 
   if (!lastOrder) {
