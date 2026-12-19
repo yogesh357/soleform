@@ -35,8 +35,6 @@ export function ProductCatalog({ products }: ProductCatalogProps) {
   const [announcement, setAnnouncement] = useState<string>("");
   const toastTimerRef = useRef<number | null>(null);
 
-  const featuredProduct = products[0];
-
   const activeFilterCount =
     (category !== "All" ? 1 : 0) +
     (selectedSize !== "All" ? 1 : 0) +
@@ -98,13 +96,8 @@ export function ProductCatalog({ products }: ProductCatalogProps) {
         {announcement}
       </div>
 
-      {/* Reference-inspired Editorial Hero Section */}
-      {featuredProduct && (
-        <HeroSection
-          product={featuredProduct}
-          onAddToBag={setActiveProduct}
-        />
-      )}
+      {/* Editorial Hero Section */}
+      <HeroSection />
 
       {/* Main Catalogue Section */}
       <div
