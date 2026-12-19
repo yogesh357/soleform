@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, RefreshCw, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export function HeroSection() {
   return (
@@ -37,7 +37,7 @@ export function HeroSection() {
       </div>
 
       {/* Foreground Coded Content */}
-      <div className="relative z-10 mx-auto flex min-h-[430px] max-w-[1360px] flex-col justify-center px-4 pt-10 pb-8 sm:min-h-[460px] sm:px-6 sm:pt-12 sm:pb-12 md:min-h-[500px] lg:min-h-[540px] lg:px-8">
+      <div className="relative z-10 mx-auto flex min-h-[480px] max-w-[1360px] flex-col justify-center px-4 pt-10 pb-10 sm:px-6 sm:pt-12 sm:pb-12 md:min-h-[calc(100dvh-64px)] lg:px-8">
         <div className="max-w-[520px]">
           {/* Eyebrow + Accent Rule */}
           <div
@@ -109,35 +109,6 @@ export function HeroSection() {
             sizes="94vw"
             className="object-cover object-center"
           />
-        </div>
-      </div>
-
-      {/* Bottom Dark Trust Strip */}
-      <div className="relative z-10 w-full bg-ink text-surface">
-        <div className="mx-auto grid max-w-[1360px] grid-cols-1 divide-y divide-surface/10 px-4 sm:grid-cols-3 sm:divide-y-0 sm:divide-x sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center gap-1.5 py-4 text-center sm:px-6 sm:py-5">
-            <Truck className="h-5 w-5 text-surface/90" strokeWidth={1.6} />
-            <p className="font-display text-sm font-semibold">Free Delivery</p>
-            <p className="max-w-[28ch] text-xs text-surface/65">
-              Complimentary shipping on all orders strictly above ₹999.
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center gap-1.5 py-4 text-center sm:px-6 sm:py-5">
-            <RefreshCw className="h-5 w-5 text-surface/90" strokeWidth={1.6} />
-            <p className="font-display text-sm font-semibold">Indian Sizing</p>
-            <p className="max-w-[28ch] text-xs text-surface/65">
-              Accurate IND 6–11 fit guide with easy size switches in bag.
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center gap-1.5 py-4 text-center sm:px-6 sm:py-5">
-            <ShieldCheck className="h-5 w-5 text-surface/90" strokeWidth={1.6} />
-            <p className="font-display text-sm font-semibold">Safe Checkout</p>
-            <p className="max-w-[28ch] text-xs text-surface/65">
-              Simulated UPI, Cards, Net Banking & COD for safe demo testing.
-            </p>
-          </div>
         </div>
       </div>
     </section>
