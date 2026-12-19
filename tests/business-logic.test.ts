@@ -1,18 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calculatePricing } from "../src/lib/pricing.ts";
+import { calculatePricing } from "../src/lib/pricing";
 import {
   evaluateCoupon,
   validateManualCouponCode,
-} from "../src/lib/coupon-utils.ts";
+} from "../src/lib/coupon-utils";
 import {
   detectCardNetwork,
   isValidLuhn,
   validateCardFields,
   validateUpiId,
-} from "../src/lib/validations.ts";
-import { COUPON_BY_CODE } from "../src/data/coupons.ts";
-import { getDiscountPercent } from "../src/lib/utils.ts";
+} from "../src/lib/validations";
+import { COUPON_BY_CODE } from "../src/data/coupons";
+import { getDiscountPercent } from "../src/lib/utils";
 
 test("empty bag has zero totals and zero delivery fee", () => {
   const pricing = calculatePricing([], null);

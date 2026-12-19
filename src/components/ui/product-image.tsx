@@ -54,7 +54,9 @@ export function ProductImage({
       sizes={sizes}
       onError={() => setFailed(true)}
       className={cn(
-        blendMultiply ? "object-contain p-3 mix-blend-multiply" : "object-cover",
+        blendMultiply
+          ? "object-contain p-0.5 mix-blend-multiply scale-[1.12]"
+          : "object-cover",
         className
       )}
     />
