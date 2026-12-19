@@ -1,0 +1,50 @@
+import type { Address } from "@/types";
+
+export const INITIAL_ADDRESSES: Address[] = [
+  {
+    id: "addr-1",
+    fullName: "Aarav Kulkarni",
+    phone: "9820456712",
+    addressLine: "Flat 402, Shanti Heights, Baner Road",
+    city: "Pune",
+    state: "Maharashtra",
+    pinCode: "411045",
+    isDefault: true,
+  },
+  {
+    id: "addr-2",
+    fullName: "Ananya Deshmukh",
+    phone: "9876543210",
+    addressLine: "14, 2nd Cross, Indiranagar Stage 2",
+    city: "Bengaluru",
+    state: "Karnataka",
+    pinCode: "560038",
+  },
+];
+
+export const INDIAN_STATES = [
+  "Andhra Pradesh",
+  "Assam",
+  "Bihar",
+  "Chandigarh",
+  "Chhattisgarh",
+  "Delhi",
+  "Goa",
+  "Gujarat",
+  "Haryana",
+  "Himachal Pradesh",
+  "Jammu and Kashmir",
+  "Jharkhand",
+  "Karnataka",
+  "Kerala",
+  "Madhya Pradesh",
+  "Maharashtra",
+  "Odisha",
+  "Punjab",
+  "Rajasthan",
+  "Tamil Nadu",
+  "Telangana",
+  "Uttar Pradesh",
+  "Uttarakhand",
+  "West Bengal",
+] as const;
