@@ -89,11 +89,6 @@ export function isValidLuhn(cardDigits: string): boolean {
   return sum % 10 === 0;
 }
 
-/**
- * Demonstration prefix-based card network detection.
- * Note: Real-world BIN tables are more granular; this covers common Visa,
- * Mastercard, and RuPay prefixes for demonstration purposes only.
- */
 export function detectCardNetwork(value: string): CardNetwork {
   const digits = digitsOnly(value);
   if (!digits) return "Unknown";

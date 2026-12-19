@@ -16,6 +16,7 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
+
 });
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
   description:
     "Modern sneakers, running shoes, training footwear and streetwear essentials crafted by SOLEFORM.",
 };
+
 
 export default function RootLayout({
   children,
@@ -35,6 +37,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-canvas text-ink antialiased">
+
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:text-surface focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:rounded-sm"
@@ -49,4 +52,5 @@ export default function RootLayout({
       </body>
     </html>
   );
+  
 }

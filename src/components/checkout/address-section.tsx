@@ -10,13 +10,16 @@ import { addressSchema, type AddressFormValues } from "@/lib/validations";
 import { cn } from "@/lib/utils";
 
 interface AddressSectionProps {
+
   addresses: Address[];
   selectedAddressId: string | null;
+
   onSelectAddress: (id: string) => void;
   onAddAddress: (address: Omit<Address, "id">) => void;
 }
 
 export function AddressSection({
+
   addresses,
   selectedAddressId,
   onSelectAddress,
@@ -29,6 +32,7 @@ export function AddressSection({
     handleSubmit,
     reset,
     formState: { errors },
+
   } = useForm<AddressFormValues>({
     resolver: zodResolver(addressSchema),
     defaultValues: {
@@ -41,6 +45,7 @@ export function AddressSection({
     },
   });
 
+
   const onSubmit = (data: AddressFormValues) => {
     onAddAddress(data);
     reset();
@@ -48,10 +53,12 @@ export function AddressSection({
   };
 
   return (
+
     <section
       aria-labelledby="delivery-address-heading"
       className="rounded-md border border-line bg-surface p-4 sm:p-6"
     >
+
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <MapPin className="h-4 w-4 text-ink" strokeWidth={1.8} />
@@ -62,6 +69,7 @@ export function AddressSection({
             Delivery Address
           </h2>
         </div>
+
 
         <button
           type="button"

@@ -43,7 +43,8 @@ export function ShoppingBagView() {
     }
   }, [hydrated, revalidateCoupon]);
 
-  if (!hydrated) {
+  if (!hydrated){
+
     return <PageLoader label="Loading shopping bag…" />;
   }
 
@@ -54,6 +55,7 @@ export function ShoppingBagView() {
     return (
       <div className="mx-auto w-full max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
         <CheckoutStepper current="bag" />
+        
         <div className="mx-auto flex max-w-lg flex-col items-center justify-center rounded-md border border-line bg-surface px-6 py-16 text-center">
           <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-sm border border-line bg-canvas text-ink">
             <ShoppingBag className="h-6 w-6" strokeWidth={1.6} />

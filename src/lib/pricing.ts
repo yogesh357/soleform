@@ -43,19 +43,7 @@ export function calculateCouponDiscountPaise(
   // Never allow coupon discount to exceed selling subtotal
   return Math.max(0, Math.min(rawDiscountPaise, sellingSubtotalPaise));
 }
-
-/**
- * Centralized pricing calculation using integer paise internally to avoid
- * floating-point currency rounding bugs.
- *
- * Formulas:
- * - Total MRP = Sum(original MRP × quantity)
- * - Selling subtotal = Sum(selling price × quantity)
- * - Product discount = Total MRP − Selling subtotal
- * - Delivery fee = ₹0 if empty OR sellingSubtotal > ₹999, else ₹49
- *   (Assumed: delivery eligibility checks selling subtotal BEFORE coupon discount.)
- * - Amount payable = max(0, Selling subtotal − Coupon discount + Delivery fee)
- */
+ 
 export function calculatePricing(
   items: BagItem[],
   coupon: Coupon | null = null,
